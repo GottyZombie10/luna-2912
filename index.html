@@ -49,7 +49,6 @@ header p{margin:0;font-size:clamp(17px,2.5 * var(--h),26px);letter-spacing:.045e
 #envelope span{position:absolute;inset:auto 0 5%;font:italic clamp(14px,2 * var(--h),21px) Georgia;color:#ffe3e7}
 #again{font-size:14px;color:var(--pink)}
 #cat,#music{position:absolute;z-index:6;left:max(12px,3vw);bottom:max(12px,env(safe-area-inset-bottom));width:clamp(62px,11vw,122px)}
-#cat img{width:100%;max-height:calc(17 * var(--h));object-fit:contain;filter:drop-shadow(0 2px 6px black)}
 #bubble{position:absolute;bottom:100%;left:0;width:max-content;max-width:min(175px,44vw);padding:9px 13px;border-radius:18px 18px 18px 3px;background:#ffeeef;color:#330517;font-size:14px}
 #bubble:empty{display:none}
 #music{z-index:10;left:auto;bottom:auto;right:max(14px,3vw);top:max(14px,env(safe-area-inset-top));width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#150f17bd;border:1px solid #ffb3c64d}
@@ -74,6 +73,24 @@ header{top:8%}h1{font-size:min(17vw,9 * var(--h))}
 }
 @media(max-height:500px){header{top:3%}header p{font-size:14px}#end{top:32%}#hug{height:45%}#envelope{width:114px}#again{min-height:44px}#cat{width:60px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#cat,#sleuth{width:clamp(56px,min(11vw,15svh),122px);-webkit-touch-callout:none;user-select:none}
+#cat svg,#sleuth svg{width:100%;overflow:visible;filter:drop-shadow(0 3px 5px #0009);pointer-events:none}
+#sleuth{position:absolute;z-index:6;right:max(12px,3vw);bottom:max(12px,env(safe-area-inset-bottom))}
+#bubble{z-index:8;pointer-events:none;left:max(12px,3vw);bottom:calc(12px + min(19svh,145px))}
+#bubble.right{left:auto;right:max(12px,3vw);border-radius:18px 18px 3px 18px}
+#head{transform-origin:117px 125px}
+#tail{transform-origin:179px 225px;animation:wag 3.4s ease-in-out infinite}
+#breath{transform-origin:120px 254px;animation:breathe 3s ease-in-out infinite}
+#book{transform-origin:120px 196px;animation:wag 4s ease-in-out infinite}
+#lidCat{transform-origin:133px 92px}
+@keyframes wag{50%{transform:rotate(-9deg)}}
+@keyframes breathe{50%{transform:scaleY(1.019)}}
+@media(max-width:680px),(max-height:500px){
+ #bubble,#bubble.right{left:50%;right:auto;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 148px);font-size:12px;padding:6px 9px;text-align:center;border-radius:12px}
+ #cat,#sleuth{width:54px}
+ #again{position:relative}
+ #end{bottom:10%}
+}
 </style>
 <div id="world">
 <svg id="sky" aria-hidden="true"></svg>
@@ -124,7 +141,43 @@ header{top:8%}h1{font-size:min(17vw,9 * var(--h))}
 <button type="button" id="again">↻ Repetir</button></section>
 </main>
 <!-- REEMPLAZAR ASSET: gatito_kaneki.png -->
-<button type="button" id="cat" aria-label="Hablar con el gatito"><img id="kitty" alt="Gatito con parche y máscara"><span id="bubble" role="status"></span></button>
+<button type="button" id="cat" aria-label="Hablar con el gatito. Mantén pulsado para acariciarlo">
+<svg viewBox="0 0 240 265" aria-hidden="true">
+<defs>
+<image id="kitty" width="240" height="265"/>
+<clipPath id="topCat"><path d="M0 0H240V133L151 122Q115 148 65 125H0Z"/></clipPath>
+<clipPath id="bottomCat"><path d="M0 124H65Q115 147 151 121L174 133L187 207L177 232L149 265H0Z"/></clipPath>
+<clipPath id="tailCat"><path d="M181 207H240V265H147L175 231Z"/></clipPath>
+<radialGradient id="eye"><stop stop-color="white"/><stop offset=".3" stop-color="#ff1717"/><stop offset="1" stop-color="#f00" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="tail"><use href="#kitty" clip-path="url(#tailCat)"/></g>
+<g id="breath">
+<use href="#kitty" clip-path="url(#bottomCat)"/>
+<g id="head"><use href="#kitty" clip-path="url(#topCat)"/>
+<circle id="shine" cx="133" cy="92" r="24" opacity="0" fill="url(#eye)"/>
+<g id="lidCat" opacity="0"><path fill="#392c30" d="M116 92Q132 68 151 95Q132 112 116 92"/><path d="M117 91Q132 102 149 92" fill="none" stroke="#100b10" stroke-width="4"/></g>
+</g></g></svg></button>
+<span id="bubble" role="status"></span>
+<button type="button" id="sleuth" aria-label="Consultar la libreta del detective">
+<svg viewBox="0 0 240 265" aria-hidden="true" stroke="#1c111e" stroke-width="5" stroke-linejoin="round">
+<defs><linearGradient id="coat" x2=".4" y2="1"><stop stop-color="#ad5363"/><stop offset="1" stop-color="#451e34"/></linearGradient></defs>
+<path fill="#29243a" d="M82 199H157L172 253H126L116 226L107 253H66Z"/>
+<path fill="url(#coat)" d="M92 141L145 140Q170 155 181 222Q109 245 51 219L67 165Z"/>
+<path fill="#271c29" d="M52 123Q10 44 95 33Q187 11 193 104L207 142L167 133L152 155L60 150L24 128Z"/>
+<rect x="51" y="59" width="133" height="100" rx="47" fill="#ffd0b5"/>
+<path fill="#342538" d="M45 124Q43 57 72 48L178 55L193 119Q162 97 152 70L143 96L106 78L73 98L77 80Z"/>
+<path fill="url(#coat)" d="M26 80Q52 59 61 24Q75 6 116 18Q171 4 184 49L209 67Q146 54 26 80Z"/>
+<path fill="#241a2c" d="M47 62L56 48L182 37L189 53Z"/>
+<path fill="#ffd991" d="M133 36L139 47L152 49L141 56L142 67L131 59L120 65L123 53L114 46L128 46Z"/>
+<ellipse cx="87" cy="114" rx="7" ry="12"/><ellipse cx="146" cy="114" rx="7" ry="12"/>
+<path stroke="#fff" d="M85 108v4M144 108v4"/>
+<path fill="none" stroke-linecap="round" d="M106 134Q114 139 123 132"/>
+<path fill="#cb1536" d="M66 145Q110 168 162 143L167 161L74 178Z"/>
+<g id="book"><path fill="#fff2cf" d="M97 164L160 159L174 213L110 221Z"/><path fill="#242035" d="M94 169L156 164L169 217L106 226Z"/><path stroke="#ffc88c" d="M113 183L145 180M117 192L138 190"/>
+<circle cx="164" cy="201" r="12" fill="#ffd0b5"/></g>
+<path stroke="#efae68" stroke-width="11" d="M64 201L91 145"/>
+<circle cx="69" cy="196" r="13" fill="#ffd0b5"/>
+</svg></button>
 <button type="button" id="music" aria-label="Reproducir audio" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 17V6l11-3v11M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.3"/><ellipse cx="17" cy="15" rx="3" ry="2.3"/><path class="slash" d="M3 3l18 18"/></svg></button>
 <!-- REEMPLAZAR ASSET: unravel_piano.mp3 (piano original) -->
 <audio id="musica" loop preload="auto"></audio>
@@ -153,9 +206,13 @@ for(const [id,key] of [['#kitty','catImage'],['#girl','herAvatar'],['#hug','hugI
   const placeholder=document.createElement('span');
   placeholder.id=img.id;placeholder.className='missing';
   placeholder.textContent='✧ '+CONFIG.assets[key];
-  img.replaceWith(placeholder);
+  if(id==='#kitty'){
+   $('#cat svg').style.display='none';
+   placeholder.removeAttribute('id');$('#cat').append(placeholder);
+  }else img.replaceWith(placeholder);
  };
- img.src=CONFIG.assets[key];
+ if(id==='#kitty')img.setAttribute('href',CONFIG.assets[key]);
+ else img.src=CONFIG.assets[key];
 }
 // Estrellas y flores estáticas. El lienzo solo anima partículas.
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),world=$('#world');
@@ -237,18 +294,73 @@ function play(){
  }).catch(audioStatus);
 }
 music.onclick=()=>{muted=!audio.paused;if(muted)audio.pause();else play()};
-let previous=-1,timer;
-$('#cat').onclick=()=>{
- const n=CONFIG.catQuotes.length;
- previous=previous<0?Math.floor(Math.random()*n):(previous+1+Math.floor(Math.random()*(n-1)))%n;
- $('#bubble').textContent=CONFIG.catQuotes[previous];
- clearTimeout(timer);timer=setTimeout(()=>$('#bubble').textContent='',2900);
+// Mascotas. Un único globo y una sola reacción por gesto.
+const cat=$('#cat'),bubble=$('#bubble');
+let timer,press,held=false,taps=0,lastTap=-Infinity,rapid=0,quote=-1,note=0,sound;
+function say(text,right=false){
+ clearTimeout(timer);bubble.classList.toggle('right',right);bubble.textContent=text;
+ timer=setTimeout(()=>bubble.textContent='',2600);
+}
+function react(selector,frames,duration=520){
+ if(!motion.matches)$(selector).animate(frames,{duration,easing:'ease-in-out'});
+}
+function blink(){
+ if(!document.hidden)react('#lidCat',{opacity:[0,1,1,0]},210);
+ setTimeout(blink,4000+Math.random()*4000);
+}
+blink();
+function purr(){
+ if(muted||!sound||sound.state!=='running')return;
+ const wave=sound.createOscillator(),gain=sound.createGain(),t=sound.currentTime;
+ wave.type='triangle';wave.frequency.value=91;
+ gain.gain.value=0;
+ for(let i=0;i<28;i++){
+  const at=t+i*.043;
+  gain.gain.linearRampToValueAtTime(.07*Math.sin(Math.PI*i/28),at+.016);
+  gain.gain.linearRampToValueAtTime(0,at+.043);
+ }
+ wave.connect(gain).connect(sound.destination);wave.start();wave.stop(t+1.23);
+}
+function hold(){
+ held=false;clearTimeout(press);
+ if(!muted&&window.AudioContext){
+  try{sound??=new AudioContext();sound.resume().catch(()=>{})}catch{}
+ }
+ press=setTimeout(()=>{
+  held=true;say('Purrrr~ ♡');purr();
+  const r=cat.getBoundingClientRect();
+  if(!motion.matches)for(let i=0;i<9;i++)sparks.push({x:r.left+r.width/2,y:r.top+15,a:0,s:6,vx:Math.random()*88-26,vy:-220-Math.random()*100,life:1.1,heart:true});
+ },560);
+}
+cat.onpointerdown=e=>{if(e.isPrimary&&e.button===0){cat.setPointerCapture(e.pointerId);hold()}};
+cat.onpointerup=cat.onpointercancel=cat.onlostpointercapture=()=>clearTimeout(press);
+cat.onkeydown=e=>{if(e.key===' '&&!e.repeat)hold()};
+cat.onkeyup=cat.onblur=()=>clearTimeout(press);
+cat.oncontextmenu=e=>e.preventDefault();
+cat.onclick=()=>{
+ if(held){held=false;return}
+ const now=performance.now();rapid=now-lastTap<550?rapid+1:1;lastTap=now;taps++;
+ if(rapid>=4){
+  say('¡YA PES, DÉJAME!');
+  react('#head',{transform:['none','rotate(-9deg)','rotate(9deg)','rotate(-6deg)','none']},340);return;
+ }
+ if(taps===2||taps%5===0)react('#shine',{opacity:[0,1,.8,0]},980);
+ react('#head',{transform:['none','rotate(8deg)','none']},720);
+ const lines=[...CONFIG.catQuotes,'Kat, tienes más lag que yo vidas.','Hoy no te persigue ningún Nextbot.','Feliz cumple, humana.','Me contrataron para vigilarte, nya.'];
+ quote=taps===1?0:(quote+1+Math.floor(Math.random()*(lines.length-1)))%lines.length;
+ say(lines[quote]);
+};
+$('#sleuth').onclick=()=>{
+ const notes=['Caso 29/12. ¿Quién se comió el pastel?','Encontré huellas de patitas...','El sospechoso solo dice «nya».','Caso cerrado. Fue el lag.'];
+ say(notes[note++%notes.length],true);
+ react('#sleuth svg',{transform:['none','rotate(-7deg) translateY(-5px)','none']});
 };
 const gift=$('#gift'),envelope=$('#envelope'),letter=$('dialog');
 let state='start';
 gift.onclick=()=>{
  if(state!=='start')return;
  state='opening';
+ react('#cat svg',{transform:['none','translateY(-22%)','none']});
  if(!muted)play();document.querySelector('#bubble').textContent='';
  const b=$('#gift svg').getBoundingClientRect();
  if(!motion.matches)for(let i=0;i<46;i++){
@@ -263,7 +375,7 @@ envelope.onclick=()=>{
  setTimeout(()=>{letter.showModal();letter.scrollTop=0},motion.matches?0:380);
 };
 $('#close').onclick=()=>letter.close();
-letter.onclose=()=>{state='end';envelope.classList.remove('untie');envelope.focus({preventScroll:true})};
+letter.onclose=()=>{state='end';envelope.classList.remove('untie');envelope.focus({preventScroll:true});say('Este tipo sí se esforzó, eh.')};
 $('#again').onclick=()=>{
  if(state!=='end')return;
  state='start';sparks=[];world.classList.remove('opened');
